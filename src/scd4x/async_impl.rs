@@ -132,6 +132,13 @@ where
         Ok(())
     }
 
+    /// Set the background CO2 level the sensor should expect to measure
+    pub async fn set_automatic_self_calibration_target(&mut self, ppm: u16) -> Result<(), Error<E>> {
+        self.write_command_with_data(Command::SetAutomaticSelfCalibrationTarget, ppm)
+            .await?;
+        Ok(())
+    }
+
     /// Start low power periodic measurements
     pub async fn start_low_power_periodic_measurements(&mut self) -> Result<(), Error<E>> {
         self.write_command(Command::StartLowPowerPeriodicMeasurement)
